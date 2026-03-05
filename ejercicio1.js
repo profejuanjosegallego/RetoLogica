@@ -19,29 +19,6 @@ Dado un arreglo de enteros `precios`, encuentra los **3 precios más altos** y m
 - `0 ≤ precios[i] ≤ 10^9`*/
 
 function InsertarEnTop(arrPrecios) {
-  if (arrPrecios.length < 3) {
-  if (arrPrecios.length == 1) {
-    return [arrPrecios[0]];
-  }
-
-  let primero = arrPrecios[0];
-  let segundo = arrPrecios[0];
-
-  for (let i = 0; i < arrPrecios.length; i++) {
-    if (arrPrecios[i] > primero) {
-      primero = arrPrecios[i];
-    }
-  }
-
-  for (let i = 0; i < arrPrecios.length; i++) {
-    if (arrPrecios[i] < primero && arrPrecios[i] > segundo) {
-      segundo = arrPrecios[i];
-    }
-  }
-
-  return [primero, segundo];
-}
-
   let primero = arrPrecios[0];
 
   for (let i = 0; i < arrPrecios.length; i++) {
@@ -64,6 +41,14 @@ function InsertarEnTop(arrPrecios) {
     if (arrPrecios[i] > tercer && arrPrecios[i] < segundo) {
       tercer = arrPrecios[i];
     }
+  }
+
+  
+  if (arrPrecios.length == 1) {
+    return [primero];
+  }
+  if (arrPrecios.length == 2) {
+    return [primero, segundo];
   }
   return [primero, segundo, tercer];
 }
