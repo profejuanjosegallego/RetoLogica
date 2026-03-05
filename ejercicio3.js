@@ -40,3 +40,49 @@ Dado un arreglo de enteros `m[]` (mediciones), debes:
 - `1 ≤ n ≤ 100000`
 - `-10^9 ≤ m[i] ≤ 10^9` */
 
+function analizarMediciones(m) {
+
+  let inv = [];
+
+  for (let i = m.length - 1; i >= 0; i--) {
+    inv.push(m[i]);
+  }
+
+  let total = 0;
+
+  for (let i = 0; i < m.length; i++) {
+    total = total + m[i];
+  }
+
+  let promedio = total / m.length;
+  promedio = Math.round(promedio);
+
+  let max = m[0];
+
+  for (let i = 0; i < m.length; i++) {
+    if (m[i] > max) {
+      max = m[i];
+    }
+  }
+
+  let min = m[0];
+
+  for (let i = 0; i < m.length; i++) {
+    if (m[i] < min) {
+      min = m[i];
+    }
+  }
+
+  console.log("*************************");
+  console.log("INV: " + inv);
+  console.log("TOTAL: " + total);
+  console.log("PROMEDIO: " + promedio);
+  console.log("MAX: " + max);
+  console.log("MIN: " + min);
+  console.log("*************************"  + "\n");
+
+}
+
+analizarMediciones([1, 3, 2, 5, 1, 4, 2]);
+analizarMediciones([1, 2, 3, 4, 5]);
+analizarMediciones([5, 5, 5]);
