@@ -78,10 +78,12 @@ function calcularFactura(precios, cupon, envio) {
 
   let total = base + iva + envio;
 
-  console.log("SUBTOTAL " + subtotal);
-  console.log("DESCUENTO " + descuento);
-  console.log("IVA " + iva);
-  console.log("TOTAL " + total);
+  console.log("*************************");
+  console.log("SUBTOTAL X " + subtotal);
+  console.log("DESCUENTO Y " + descuento);
+  console.log("IVA Z " + iva);
+  console.log("TOTAL T " + total);
+  console.log("*************************"  + "\n");
 }
 
 calcularFactura([50000, 30000, 20000], "DESC10", 5000);
